@@ -4,174 +4,38 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101827">
-  <meta name="description" content="Tạo mã QR để chia sẻ đường dẫn tải ứng dụng Android APK.">
-  <title>Tạo QR tải APK</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="description" content="Mã QR tải ứng dụng SmartDict APK.">
+  <title>QR tải SmartDict APK</title>
   <style>
-    :root { color-scheme: dark; --bg: #101827; --panel: #182337; --panel-soft: #1d2b42; --text: #f3f6fc; --muted: #9cabc0; --accent: #72e0bd; --accent-dark: #143b39; --line: #2a3a52; --danger: #ff9a9a; }
+    :root { color-scheme: dark; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #101827; color: #f3f6fc; }
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 50% -20%, #263b55 0, transparent 55%), var(--bg); color: var(--text); font-family: "DM Sans", system-ui, sans-serif; }
-    .shell { width: min(1060px, calc(100% - 40px)); margin: 0 auto; padding: 32px 0 48px; }
-    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 68px; }
-    .brand { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 800; letter-spacing: -.03em; }
-    .brand-icon { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 13px; color: #10231f; background: var(--accent); }
-    .badge { padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 12px; }
-    .hero { max-width: 720px; margin: 0 auto 34px; text-align: center; }
-    .eyebrow { color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
-    h1 { margin: 12px 0 14px; font-size: clamp(36px, 6vw, 58px); line-height: 1.06; letter-spacing: -.055em; }
-    .hero p { margin: 0 auto; max-width: 580px; color: var(--muted); font-size: 16px; line-height: 1.7; }
-    .workspace { display: grid; grid-template-columns: minmax(0, 1fr) 370px; gap: 18px; align-items: stretch; }
-    .card { padding: 28px; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(145deg, rgba(29,43,66,.96), rgba(22,33,51,.96)); box-shadow: 0 24px 70px rgba(0,0,0,.18); }
-    .card h2 { margin: 0 0 7px; font-size: 18px; letter-spacing: -.025em; }
-    .hint { margin: 0 0 24px; color: var(--muted); font-size: 13px; line-height: 1.6; }
-    label { display: block; margin: 0 0 9px; font-size: 13px; font-weight: 700; }
-    .input-wrap { position: relative; }
-    input { width: 100%; min-height: 54px; padding: 0 16px; border: 1px solid #3a4b64; border-radius: 12px; outline: none; background: #111b2b; color: var(--text); font: inherit; font-size: 14px; transition: border-color .2s, box-shadow .2s; }
-    input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(114,224,189,.12); }
-    input::placeholder { color: #718198; }
-    .helper { min-height: 20px; margin: 8px 2px 20px; color: var(--muted); font-size: 12px; }
-    .helper.error { color: var(--danger); }
-    .buttons { display: flex; flex-wrap: wrap; gap: 10px; }
-    button, .download-link { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 9px; padding: 0 17px; border: 0; border-radius: 12px; cursor: pointer; font: inherit; font-size: 13px; font-weight: 800; text-decoration: none; transition: transform .18s, filter .18s, opacity .18s; }
-    button:hover, .download-link:hover { transform: translateY(-1px); filter: brightness(1.05); }
-    button:disabled, .download-link[aria-disabled="true"] { cursor: not-allowed; opacity: .48; transform: none; }
-    .primary { background: var(--accent); color: #11251f; }
-    .secondary { border: 1px solid #3a4b64; background: transparent; color: var(--text); }
-    .qr-card { display: flex; flex-direction: column; align-items: center; text-align: center; }
-    .qr-card h2 { align-self: flex-start; }
-    .qr-card .hint { align-self: flex-start; text-align: left; }
-    .qr-frame { display: grid; width: 230px; height: 230px; place-items: center; margin: auto 0 20px; padding: 14px; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
-    #qrcode { display: grid; width: 200px; height: 200px; place-items: center; overflow: hidden; }
-    #qrcode canvas, #qrcode img { display: block; max-width: 100%; height: auto; }
-    .qr-empty { display: grid; width: 100%; height: 100%; place-items: center; padding: 20px; border: 1px dashed #c5ceda; border-radius: 10px; color: #68778a; font-size: 12px; line-height: 1.5; }
-    .download-link { width: 100%; background: var(--accent-dark); color: var(--accent); }
-    .download-link svg { flex: 0 0 auto; }
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }
-    .step { padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: rgba(24,35,55,.6); }
-    .step-num { display: grid; width: 28px; height: 28px; place-items: center; margin-bottom: 12px; border-radius: 9px; background: var(--accent-dark); color: var(--accent); font-size: 12px; font-weight: 800; }
-    .step strong { display: block; margin-bottom: 5px; font-size: 13px; }
-    .step span { color: var(--muted); font-size: 12px; line-height: 1.55; }
-    footer { padding-top: 30px; color: #75849a; text-align: center; font-size: 12px; }
-    @media (max-width: 760px) { header { margin-bottom: 48px; } .workspace { grid-template-columns: 1fr; } .qr-card { min-height: 420px; } .steps { grid-template-columns: 1fr; } .card { padding: 22px; } }
-    @media (max-width: 420px) { .shell { width: min(100% - 26px, 1060px); padding-top: 20px; } .badge { font-size: 10px; } .buttons > * { width: 100%; } }
+    body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; background: radial-gradient(ellipse at 50% 0, #263b55, transparent 58%), #101827; }
+    main { width: min(100%, 460px); padding: 34px 26px; border: 1px solid #2a3a52; border-radius: 24px; background: #182337; text-align: center; box-shadow: 0 24px 70px #0004; }
+    .icon { display: grid; width: 48px; height: 48px; margin: 0 auto 18px; place-items: center; border-radius: 15px; background: #72e0bd; color: #10231f; }
+    h1 { margin: 0; font-size: clamp(24px, 6vw, 32px); letter-spacing: -.04em; }
+    p { margin: 10px 0 22px; color: #9cabc0; font-size: 14px; line-height: 1.6; }
+    .qr-frame { display: grid; width: 272px; height: 272px; max-width: 100%; margin: 0 auto 22px; place-items: center; padding: 14px; border-radius: 18px; background: #fff; }
+    #qr { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .url { overflow-wrap: anywhere; margin: 0; padding: 13px; border: 1px solid #2a3a52; border-radius: 12px; background: #111b2b; color: #c4d2e6; font-size: 12px; line-height: 1.6; }
+    .note { margin: 18px 0 0; font-size: 12px; }
+    #error { color: #ff9a9a; }
   </style>
 </head>
 <body>
-  <div class="shell">
-    <header>
-      <div class="brand"><span class="brand-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v6h-2zM14 18h2v2h-2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span> QR APK</div>
-      <span class="badge">Công cụ miễn phí · Không cần cài đặt</span>
-    </header>
-    <main>
-      <section class="hero">
-        <div class="eyebrow">Chia sẻ ứng dụng thật đơn giản</div>
-        <h1>Tạo QR tải APK<br>trong vài giây</h1>
-        <p>Dán liên kết APK của bạn, tạo mã QR và chia sẻ. Người dùng quét mã để mở trang tải ứng dụng trên điện thoại.</p>
-      </section>
-      <section class="workspace" aria-label="Tạo mã QR">
-        <div class="card">
-          <h2>Liên kết tải APK</h2>
-          <p class="hint">Dán URL tải trực tiếp hoặc liên kết đến tài sản APK trên GitHub Releases.</p>
-          <form id="qr-form" novalidate>
-            <label for="apk-url">URL APK</label>
-            <div class="input-wrap"><input id="apk-url" name="apk-url" type="url" inputmode="url" autocomplete="url" placeholder="https://github.com/.../releases/download/.../app.apk" required></div>
-            <p class="helper" id="form-message" aria-live="polite">Ví dụ: tải APK từ GitHub Releases, sau đó dán liên kết vào đây.</p>
-            <div class="buttons">
-              <button class="primary" type="submit"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v6h-2zM14 18h2v2h-2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Tạo mã QR</button>
-              <button class="secondary" id="clear-button" type="button">Xóa</button>
-            </div>
-          </form>
-        </div>
-        <div class="card qr-card">
-          <h2>Mã QR của bạn</h2>
-          <p class="hint">Quét thử bằng camera điện thoại trước khi chia sẻ.</p>
-          <div class="qr-frame"><div id="qrcode"><div class="qr-empty">Mã QR sẽ xuất hiện ở đây sau khi bạn nhập liên kết.</div></div></div>
-          <a class="download-link" id="apk-download" href="#" aria-disabled="true" target="_blank" rel="noopener noreferrer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="download-label">Nhập liên kết để bật tải APK</span></a>
-          <button class="secondary" id="save-button" type="button" disabled style="width:100%;margin-top:10px">Tải mã QR PNG</button>
-        </div>
-      </section>
-      <section class="steps" aria-label="Hướng dẫn">
-        <div class="step"><div class="step-num">01</div><strong>Tải APK lên</strong><span>Đưa file APK lên GitHub Releases để có liên kết tải dễ chia sẻ.</span></div>
-        <div class="step"><div class="step-num">02</div><strong>Tạo mã QR</strong><span>Dán liên kết tải vào ô bên trái rồi nhấn “Tạo mã QR”.</span></div>
-        <div class="step"><div class="step-num">03</div><strong>Quét và cài đặt</strong><span>Chia sẻ mã QR. Người nhận mở liên kết và tải file APK về thiết bị.</span></div>
-      </section>
-    </main>
-    <footer>Chỉ chia sẻ APK từ nguồn bạn tin cậy. Android có thể yêu cầu xác nhận trước khi cài ứng dụng.</footer>
-  </div>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha512-CNgIRecGoB0y0pG7ttHMY8LUvR4SNem2pS5kYY1Kz2RnfeVh8kZtUYWGxJ5D6Wz3G6f8QWgJQbLzS+fHj5c8g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <main>
+    <div class="icon" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v6h-2zM14 18h2v2h-2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>
+    <h1>Quét để tải SmartDict</h1>
+    <p>Dùng camera điện thoại để quét mã QR và mở liên kết tải APK.</p>
+    <div class="qr-frame"><img id="qr" alt="Mã QR chứa liên kết tải SmartDict APK"></div>
+    <p class="url" id="apk-url"></p>
+    <p class="note" id="error" hidden>Không tải được ảnh QR. Hãy kiểm tra kết nối internet rồi tải lại trang.</p>
+  </main>
   <script>
-    (() => {
-      const form = document.getElementById('qr-form');
-      const input = document.getElementById('apk-url');
-      const message = document.getElementById('form-message');
-      const qrRoot = document.getElementById('qrcode');
-      const download = document.getElementById('apk-download');
-      const downloadLabel = document.getElementById('download-label');
-      const saveButton = document.getElementById('save-button');
-      let qr;
-
-      function showMessage(text, isError = false) {
-        message.textContent = text;
-        message.classList.toggle('error', isError);
-      }
-
-      function makeQr(url) {
-        qrRoot.replaceChildren();
-        if (typeof QRCode === 'undefined') {
-          qrRoot.innerHTML = '<div class="qr-empty">Không tải được thư viện tạo QR. Hãy tải lại trang và thử lại.</div>';
-          showMessage('Không tải được thư viện tạo QR. Kiểm tra kết nối internet rồi thử lại.', true);
-          return false;
-        }
-        qr = new QRCode(qrRoot, { text: url, width: 200, height: 200, colorDark: '#101827', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.H });
-        return true;
-      }
-
-      form.addEventListener('submit', (event) => {
-        event.preventDefault();
-        const raw = input.value.trim();
-        let parsed;
-        try { parsed = new URL(raw); } catch { showMessage('Vui lòng nhập một URL hợp lệ bắt đầu bằng https://', true); input.focus(); return; }
-        if (parsed.protocol !== 'https:') { showMessage('Vui lòng dùng liên kết HTTPS để chia sẻ an toàn.', true); input.focus(); return; }
-        if (!makeQr(parsed.href)) return;
-        download.href = parsed.href;
-        download.setAttribute('aria-disabled', 'false');
-        downloadLabel.textContent = 'Mở liên kết tải APK';
-        saveButton.disabled = false;
-        showMessage('Đã tạo QR. Hãy quét thử để kiểm tra liên kết tải.');
-      });
-
-      document.getElementById('clear-button').addEventListener('click', () => {
-        input.value = '';
-        qrRoot.innerHTML = '<div class="qr-empty">Mã QR sẽ xuất hiện ở đây sau khi bạn nhập liên kết.</div>';
-        download.href = '#';
-        download.setAttribute('aria-disabled', 'true');
-        downloadLabel.textContent = 'Nhập liên kết để bật tải APK';
-        saveButton.disabled = true;
-        qr = null;
-        showMessage('Ví dụ: tải APK từ GitHub Releases, sau đó dán liên kết vào đây.');
-        input.focus();
-      });
-
-      download.addEventListener('click', (event) => {
-        if (download.getAttribute('aria-disabled') === 'true') event.preventDefault();
-      });
-
-      saveButton.addEventListener('click', () => {
-        if (!qr) return;
-        const canvas = qrRoot.querySelector('canvas');
-        const image = qrRoot.querySelector('img');
-        const dataUrl = canvas ? canvas.toDataURL('image/png') : image?.src;
-        if (!dataUrl) return;
-        const link = document.createElement('a');
-        link.href = dataUrl;
-        link.download = 'qr-tai-apk.png';
-        document.body.append(link);
-        link.click();
-        link.remove();
-      });
-    })();
+    const apkUrl = 'https://github.com/nguyenminhnhutdev/qr-generate1/raw/refs/heads/main/SmartDict.apk?download=1';
+    const qr = document.getElementById('qr');
+    document.getElementById('apk-url').textContent = apkUrl;
+    qr.src = 'https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=0&data=' + encodeURIComponent(apkUrl);
+    qr.addEventListener('error', () => { document.getElementById('error').hidden = false; });
   </script>
 </body>
 </html>
